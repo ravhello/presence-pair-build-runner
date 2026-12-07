@@ -3,53 +3,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A manual GitHub Actions build harness for the Presence Pair iPhone app and internal TestFlight testing.">
-  <meta name="theme-color" content="#f4f3ee">
-  <title>Presence Pair Build Runner</title>
+  <title>Presence Pair Build Runner · Riccardo Ravello</title>
+  <meta name="description" content="A manual GitHub Actions build harness for Presence Pair and internal TestFlight testing.">
+  <meta property="og:title" content="Presence Pair Build Runner · Riccardo Ravello">
+  <meta property="og:description" content="A manual GitHub Actions build harness for Presence Pair and internal TestFlight testing.">
+  <meta property="og:url" content="https://ravhello.github.io/presence-pair-build-runner/">
   <link rel="canonical" href="https://ravhello.github.io/presence-pair-build-runner/">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="/assets/portfolio/v1.css">
 </head>
-<body>
-  <header class="head">
-    <div class="wrap">
-      <a class="brand" href="https://github.com/ravhello/presence-pair-build-runner"><span>ravhello /</span> presence-pair-build-runner</a>
-      <nav aria-label="Project links">
-        <a href="https://github.com/ravhello/presence-pair-build-runner">Runner source</a>
-        <a href="#workflow">How it works</a>
+<body class="portfolio-page runner-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a class="portfolio-brand" href="/"><span class="portfolio-wordmark" aria-hidden="true">RR</span><span>Riccardo Ravello</span></a>
+      <nav class="portfolio-nav" aria-label="Portfolio">
+        <a href="/#projects">Projects</a>
+        <a href="https://github.com/ravhello/presence-pair-build-runner">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="project-title">
+  <main class="project-shell" id="content" tabindex="-1">
+    <section class="project-hero" aria-labelledby="project-title">
       <div>
-        <p class="eyebrow">iOS build infrastructure</p>
+        <p class="project-kicker">iOS build infrastructure</p>
         <h1 id="project-title">Presence Pair Build Runner</h1>
-        <p class="lead">A manual GitHub Actions build harness for the Presence Pair iPhone app and internal TestFlight testing.</p>
-        <div class="actions">
-          <a class="button primary" href="https://github.com/ravhello/presence-pair-build-runner#readme">Read the build notes</a>
-          <a class="button" href="https://apps.apple.com/us/app/presence-pair/id6808059201">View Presence Pair on the App Store</a>
+        <p class="project-lead">A manual GitHub Actions workflow for building, signing and uploading Presence Pair to internal TestFlight.</p>
+        <div class="project-actions">
+          <a class="primary" href="#workflow">See the workflow</a>
+          <a href="https://apps.apple.com/us/app/presence-pair/id6808059201">Presence Pair on the App Store</a>
         </div>
       </div>
-      <figure class="frame diagram">
-          <figcaption>Internal build workflow</figcaption>
-          <ol class="sequence">
-            <li><strong>Encrypted source archive</strong><span>Input to the manual workflow</span></li>
-            <li><strong>Temporary macOS runner</strong><span>Builds and signs the app</span></li>
-            <li><strong>Internal TestFlight</strong><span>Receives the build before runner cleanup</span></li>
-          </ol>
-        </figure>
+      <section class="project-panel runner-panel" aria-labelledby="diagram-title">
+        <h2 id="diagram-title">Internal build workflow</h2>
+        <ol class="runner-sequence" role="list">
+          <li><span>Input</span><strong>Encrypted source archive</strong></li>
+          <li><span>Build and sign</span><strong>Temporary macOS runner</strong></li>
+          <li><span>Distribution</span><strong>Internal TestFlight</strong></li>
+        </ol>
+      </section>
     </section>
-    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+    <section class="project-block" id="workflow" aria-labelledby="workflow-title">
       <h2 id="workflow-title">How the runner works</h2>
-      <ol class="steps">
-        <li><h3>Prepare the build</h3><p>A manually started workflow takes an encrypted source archive as input.</p></li>
-        <li><h3>Build and sign</h3><p>GitHub Actions runs the iOS build on a temporary macOS runner.</p></li>
-        <li><h3>Upload and clean up</h3><p>The workflow uploads to internal TestFlight and removes decrypted material in its cleanup step.</p></li>
-      </ol>
+      <div class="runner-detail">
+        <article><h3>Manual input</h3><p>The workflow starts with the encrypted source archive.</p></article>
+        <article><h3>Build and signing</h3><p>GitHub Actions uses a temporary macOS runner to prepare the app build.</p></article>
+        <article><h3>Upload and cleanup</h3><p>The workflow uploads to TestFlight and removes decrypted material during cleanup.</p></article>
+      </div>
+      <p class="project-context">The app source is proprietary. The public repository contains the build workflow and its encrypted input.</p>
+      <div class="project-actions"><a href="https://github.com/ravhello/presence-pair-build-runner#readme">Read the build notes</a></div>
     </section>
   </main>
-  <footer class="wrap context">
-    <p>The app source is proprietary. The public repository contains the build workflow and its encrypted input.</p>
-  </footer>
 </body>
 </html>
