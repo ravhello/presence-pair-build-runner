@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A manual GitHub Actions build harness for the Presence Pair iPhone app and internal TestFlight testing.">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Presence Pair Build Runner</title>
+  <link rel="canonical" href="https://ravhello.github.io/presence-pair-build-runner/">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="https://github.com/ravhello/presence-pair-build-runner"><span>ravhello /</span> presence-pair-build-runner</a>
+      <nav aria-label="Project links">
+        <a href="https://github.com/ravhello/presence-pair-build-runner">Runner source</a>
+        <a href="#workflow">How it works</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="project-title">
+      <div>
+        <p class="eyebrow">iOS build infrastructure</p>
+        <h1 id="project-title">Presence Pair Build Runner</h1>
+        <p class="lead">A manual GitHub Actions build harness for the Presence Pair iPhone app and internal TestFlight testing.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/ravhello/presence-pair-build-runner#readme">Read the build notes</a>
+          <a class="button" href="https://apps.apple.com/us/app/presence-pair/id6808059201">View Presence Pair on the App Store</a>
+        </div>
+      </div>
+      <figure class="frame diagram">
+          <figcaption>Internal build workflow</figcaption>
+          <ol class="sequence">
+            <li><strong>Encrypted source archive</strong><span>Input to the manual workflow</span></li>
+            <li><strong>Temporary macOS runner</strong><span>Builds and signs the app</span></li>
+            <li><strong>Internal TestFlight</strong><span>Receives the build before runner cleanup</span></li>
+          </ol>
+        </figure>
+    </section>
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">How the runner works</h2>
+      <ol class="steps">
+        <li><h3>Prepare the build</h3><p>A manually started workflow takes an encrypted source archive as input.</p></li>
+        <li><h3>Build and sign</h3><p>GitHub Actions runs the iOS build on a temporary macOS runner.</p></li>
+        <li><h3>Upload and clean up</h3><p>The workflow uploads to internal TestFlight and removes decrypted material in its cleanup step.</p></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap context">
+    <p>The app source is proprietary. The public repository contains the build workflow and its encrypted input.</p>
+  </footer>
+</body>
+</html>
